@@ -3,19 +3,20 @@ SRC = $(wildcard src/*.c)
 OBJ = $(patsubst src/%.c, obj/%.o, $(SRC))
 
 run: clean default
-			./$(TARGET)
+	./$(TARGET) -f ./mynewdb.db -n
+	./$(TARGET) -f ./mynewdb.db
 
 default: $(TARGET)
 
 clean:
-			rm -f obj/*.o
-			rm -f bin/*
-			rm -f *.dbview
+				rm -f obj/*.o
+				rm -f bin/*
+				rm -f *.db
 
 $(TARGET): $(OBJ)
-			gcc -o $@ $?
+				gcc -o $@ $?
 
 obj/%.o : src/%.c
-			gcc -c $< -o $@ -Iinclude
+				gcc -c $< -o $@ -Iinclude
 
 
