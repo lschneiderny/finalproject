@@ -3,6 +3,8 @@
 
 #define HEADER_MAGIC 0x4c4c4144
 
+#include <stdio.h>
+
 struct dbheader_t {
 	unsigned int magic;
 	unsigned short version;
@@ -16,10 +18,15 @@ struct employee_t {
 	unsigned int hours;
 };
 
-int create_db_header(int fd, struct dbheader_t **headerOut);
-int validate_db_header(int fd, struct dbheader_t **headerOut);
-int read_employees(int fd, struct dbheader_t *, struct employee_t **employeesOut);
-int output_file(int fd, struct dbheader_t *, struct employee_t *employees);
+struct dbheader {
+  struct dbheader_t header;
+  struct employee_t employee;
+};
+
+int create_db_header(struct dbheader_t **headerOut);
+int validate_db_header(FILE* fd, struct dbheader_t **headerOut);
+int read_employees(FILE* fd, struct dbheader_t *, struct employee_t **employeesOut);
+int output_file(FILE* fd, struct dbheader_t *, struct employee_t *employees);
 
 
 #endif
