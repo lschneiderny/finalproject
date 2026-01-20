@@ -17,53 +17,47 @@
 
 
 
-
-
-int create_db_header(struct dbheader_t **headerOut)
+void print_db_header(char* fn, char* headerName, dbheader_t **headerOut)
 {
-  printf("sizeof **headerOut into create: %zu\n", sizeof(**headerOut));
-  struct dbheader_t *header = calloc(1, sizeof(struct dbheader_t));
-  if (header == NULL) {
-    printf("failed to create header\n");
-  }
-  printf("sizeof *header after calloc in create: %zu\n", sizeof(*header));
+  dbheader_t header;
+  dbheader_t *headerptr = *headerOut;
+  header = *headerptr;
+  printf("\n  PRINT dbheader_t %s in \n  %s\n",headerName,fn);
+  printf("--------------------------------\n");
+  printf("  header.version %i\n", header.version);
+  printf("  header.count %hu\n", header.count);
+  printf("  header.magic %i\n", header.magic);
+  printf("  header.filesize %i\n", header.filesize);
+  printf("--------------------------------\n");
+
+}
+
+int create_db_header(dbheader_t **headerOut)
+{
+  dbheader_t *header = calloc(1, sizeof(dbheader_t));
 
   header->version = 0x1;
   header->count = 0;
   header->magic = HEADER_MAGIC;
-  header->filesize = sizeof(struct dbheader_t);
-
-  printf("sizeof *header after changing values: %zu\n", sizeof(*header));
-
-  **headerOut = *header;
-  printf("sizeof *headerOut at the end of create: %zu\n", sizeof(headerOut));
-
+  header->filesize = sizeof(dbheader_t);
+  headerOut = &header;
   return STATUS_SUCCESS;
 }
 
-int validate_db_header(FILE* fd, struct dbheader_t **headerOut)
+int validate_db_header(FILE* fd, dbheader_t **headerOut)
 {
   size_t byteVerify;
-  printf("sizeof **headerout arg in val: %zu\n", sizeof(**headerOut));
-  struct dbheader_t *header = *headerOut;
-  if (header == NULL) {
-    printf("failed to create header\n");
-  }
-  printf("sizeof *header in val: %zu\n", sizeof(*header));
+  int eofTest;
+  dbheader_t *headerVal = *headerOut;
+  dbheader_t header = *headerVal;
 
-  printf("%zu\n", sizeof(*header));
-  byteVerify = fread(&header->magic, sizeof(char), 1, fd);
+  byteVerify = fread(&headerVal, sizeof(*headerVal), 1, fd);
+  eofTest = feof(fd);
 
-  if (byteVerify != sizeof(*header)) {
-    printf("Something Wrong\n");
-    printf("%zu\n", byteVerify);
-
-    return STATUS_ERROR;
-  }
-  printf("%zu\n", byteVerify);
-  return byteVerify;
+  return eofTest;
 }
 
-int read_employees(FILE* fd, struct dbheader_t *, struct employee_t **employeesOut);
+int read_employees(FILE* fd, dbheader_t *, employee_t **employeesOut);
 
-int output_file(FILE* fd, struct dbheader_t *, struct employee_t *employees);
+int output_file(FILE* fd, dbheader_t *, employee_t *employees);
+  if (eof;

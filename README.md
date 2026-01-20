@@ -1,4 +1,6 @@
-# C FINAL PROJECT
+-[index](./index.md)
+#../wikiindex.md) C FINAL PROJECT
+
 
 ## EMPLOYEE DATABASE
 

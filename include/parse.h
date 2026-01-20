@@ -5,28 +5,35 @@
 
 #include <stdio.h>
 
-struct dbheader_t {
+typedef struct{
 	unsigned int magic;
 	unsigned short version;
 	unsigned short count;
 	unsigned int filesize;
-};
+}dbheader_t;
 
-struct employee_t {
+typedef struct{
 	char name[256];
 	char address[256];
 	unsigned int hours;
-};
+}employee_t;
 
-struct dbheader {
-  struct dbheader_t header;
-  struct employee_t employee;
-};
+typedef struct{
+  dbheader_t header;
+  employee_t employee;
+}dbfile_t;
 
-int create_db_header(struct dbheader_t **headerOut);
-int validate_db_header(FILE* fd, struct dbheader_t **headerOut);
-int read_employees(FILE* fd, struct dbheader_t *, struct employee_t **employeesOut);
-int output_file(FILE* fd, struct dbheader_t *, struct employee_t *employees);
+typedef struct{
+  char* fn;
+  char* msg;
+  dbheader_t header;
+}debugHeader;
+
+void print_db_header(char* fn, char* headerName, dbheader_t **headerOut);
+int create_db_header(dbheader_t **headerOut);
+int validate_db_header(FILE* fd, dbheader_t **headerOut);
+int read_employees(FILE* fd, dbheader_t *, employee_t **employeesOut);
+int output_file(FILE* fd, dbheader_t *, employee_t *employees);
 
 
 #endif

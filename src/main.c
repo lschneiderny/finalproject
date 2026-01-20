@@ -9,7 +9,7 @@
 #include "../include/parse.h"
 
 void print_usage(char *argv[]) {
-  printf("Usage: %s -n -f <database file>\n", argv[0]);
+  printf("usage: %s -n -f <database file>\n", argv[0]);
   printf("\t -n - create new database file\n");
   printf("\t -f - (required) path to database file\n");
 }
@@ -23,8 +23,12 @@ int main(int argc, char *argv[])
   char *usrinput = NULL;
   char *filepath = NULL;
 
-  struct dbheader_t *header = malloc(sizeof(*header));
-  printf("size of header created in main: %zu\n", sizeof(*header));
+  FILE* dbFile;
+  FILE* logFile;
+
+  dbheader_t header;
+  dbheader_t *headerPointer = &header;
+  dbheader_t **headerData = &headerPointer;
 
 
 
@@ -41,46 +45,45 @@ int main(int argc, char *argv[])
         break;
       default:
         return -1;
-
     }
   }
-
 
   if (usrinput == NULL) {
     printf("Filepath is a required argument\n");
       print_usage(argv);
   }
 
+
+
   char* extcheck = strstr(usrinput, ".db");
   if (extcheck == NULL){
-    filepath = malloc(sizeof(usrinput)+sizeof(".db"));
-    strcpy(filepath, usrinput);
+    filepath = malloc(sizeof(usrinput) + sizeof(".db"));
+    filepath = usrinput;
     strcat(filepath, ".db");
   }
   else {
+    filepath = malloc(sizeof(usrinput));
     filepath = usrinput;
   }
 
-
-
   if (newfile) {
 
+    dbFile = create_file(filepath, DB);
+    create_db_header(&headerPointer);
+    size_t writeTotal = fwrite(&headerPointer, sizeof(*headerPointer), 1, dbFile);
 
-    FILE* fd = create_db_file(filepath);
-
-    create_db_header(&header);
-    int writeTotal = fwrite(header, sizeof(*header), 1, fd);
-    printf("Size of created header: %zu\n", sizeof(*header));
     if (writeTotal == 1){
       printf("struct written successfully\n");
     }
-    int headerCheck = validate_db_header(fd, &header);
+    *headerData = &header;
+    size_t headerCheck = validate_db_header(dbFile, &headerPointer);
+
     if (headerCheck != writeTotal) {
       printf("Header not validated\n");
       return STATUS_ERROR;
     }
 
-    fclose(fd);
+    fclose(dbFile);
     printf("everything ok!\n");
     return STATUS_SUCCESS;
   }

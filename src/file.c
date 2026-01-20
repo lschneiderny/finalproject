@@ -4,13 +4,32 @@
 #include <string.h>
 #include <stdlib.h>
 
-FILE* create_db_file(char* fp) {
+FILE* create_file(char *fp, FILETYPE ft)
+{
+  char* dbPath;
+  char* logPath;
+  char* filePath;
+  FILE* fd;
 
-  FILE* fd = fopen(fp, "w+");
-  if (fd == NULL){
-    printf("FAILED TO CREATE FILE\n");
+  switch (ft) {
+    case DB:
+      dbPath = fp;
+      printf("dbPath: %s\n", dbPath);
+      filePath = dbPath;
+      break;
+    case LOG:
+      logPath = malloc(sizeof(fp) + 1);
+      logPath = fp;
+      strcat(logPath, ".txt");
+      printf("logPath: %s\n", logPath);
+      filePath = logPath;
+      break;
+    default:
+      printf("INVALID FILETYPE");
   }
 
-
+  fd = fopen(filePath, "w+");
   return fd;
 }
+
+
