@@ -59,5 +59,7 @@ int validate_db_header(FILE* fd, dbheader_t **headerOut)
 
 int read_employees(FILE* fd, dbheader_t *, employee_t **employeesOut);
 
-int output_file(FILE* fd, dbheader_t *, employee_t *employees);
-  if (eof;
+int output_file(FILE* fd, dbheader_t *, employee_t *employees)
+{
+
+};
